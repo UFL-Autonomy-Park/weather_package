@@ -8,12 +8,7 @@ This ROS package runs on startup on Superman (`192.168.1.12`) to monitor wind sp
 /air_pressure
 ```
 
-The values are also broadcast to a MQTT server running on the TrueNAS (`192.168.1.32:1883`) under the respective topics
-```
-homeassistant/sensor/wind_speed
-homeassistant/sensor/wind_direction
-homeassistant/sensor/air_pressure
-```
+The nodes connect to the Moxa NPort serial servers (anemometer `192.168.1.31:4001`, barometer `192.168.1.34:4001`) and reconnect automatically if the connection drops. The address of each can be overridden with the `host` and `port` ROS parameters.
 
 To run the package, install using `colcon build && source install/setup.bash` and run 
 
